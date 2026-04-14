@@ -1,0 +1,32 @@
+# browserstack-load.yml
+projectName: "Playwright-k6-Hybrid"
+testName: "BStackDemo-Hybrid-Load"
+
+vus: 5
+duration: "3m"
+
+regions:
+  - loadzone: us-east-1
+    percent: 50
+  - loadzone: us-west-1
+    percent: 50
+
+tests:
+  # --- PLAYWRIGHT CONFIGURATION (UI LOAD) ---
+  - testType: Playwright
+    browserLoadPercent: 10  # 5 VUs to cycle through your Playwright tests
+    language: nodejs
+    files:
+      dependencies:
+        - package.json
+      testConfigs:
+        - playwright.config.js
+
+  # --- K6 CONFIGURATION (API LOAD) ---
+  - testType: k6
+    apiLoadPercent: 90      # 45 VUs assigned to the k6 main script
+    files:
+      # Using absolute paths as requested by the documentation screenshot
+      testDir: "E:\\bstack-hybrid-load"
+      testScripts:
+        - "E:\\bstack-hybrid-load\\main.js"
